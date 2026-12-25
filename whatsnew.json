@@ -1,5 +1,12 @@
 [
  {
+  "id": 4,
+  "date": "25 December 2026",
+  "notes": [
+   "Chemistry checked against the AQA specification: 55 cards corrected, reworded or relabelled, and 19 repeated or off-specification cards removed"
+  ]
+ },
+ {
   "id": 3,
   "date": "25 December 2026",
   "notes": [
