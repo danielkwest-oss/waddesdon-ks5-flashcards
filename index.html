@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waddesdon Science · KS5 Starter Flashcards</title>
+<meta name="description" content="Starter flashcards for A-level Biology, Chemistry and Physics, and OCR Applied Science. Six at a time, ready to project.">
+<meta name="theme-color" content="#4E1420">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style id="css">
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(Poppins-600.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(Poppins-700.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:400;font-display:swap;src:url(OpenSans-400.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:700;font-display:swap;src:url(OpenSans-700.woff2) format("woff2")}
+:root{--bg:#F5F4EF;--panel:#fff;--ink:#1D2420;--ink2:#56605A;--line:#E1DFD6;--soft:#ECEAE2;--brand:#6E1F30;--on-brand:#fff;--gold:#C9A54A;--gold-soft:#FBF5E3;--ht:#7A1F2B;
+ --bio:#1F7A52;--bio-soft:#EAF4EE;--chem:#7A5A12;--chem-soft:#F9F2DF;--phys:#A8361F;--phys-soft:#FAEEEA;--app:#1F5F8B;--app-soft:#E9F1F7;
+ --hd1:#6E1F30;--hd2:#4E1420;--sh1:0 1px 2px #1d24200f;--sh2:0 1px 2px #1d24200d,0 6px 20px #1d242012;--sh3:0 10px 34px #1d242033;color-scheme:light}
+[data-theme=dark]{--bg:#0D1612;--panel:#15221C;--ink:#ECF1EE;--ink2:#A9BAB1;--line:#26382F;--soft:#1B2B24;--brand:#EDB0BC;--on-brand:#0D1612;--gold-soft:#2A2614;--ht:#A33A48;
+ --bio:#6BD39A;--bio-soft:#16301F;--chem:#E3C26F;--chem-soft:#312A16;--phys:#F2937C;--phys-soft:#371F19;--app:#7DBDE6;--app-soft:#15293A;
+ --hd1:#4A1622;--hd2:#330E17;--sh1:none;--sh2:0 6px 20px #0004;--sh3:0 10px 34px #0008;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Open Sans","Segoe UI",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:Poppins,"Segoe UI",sans-serif;font-weight:600;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.Biology{--c:var(--bio);--s:var(--bio-soft)}.Chemistry{--c:var(--chem);--s:var(--chem-soft)}.Physics{--c:var(--phys);--s:var(--phys-soft)}.Applied{--c:var(--app);--s:var(--app-soft)}
+
+/* top bar */
+header{background:var(--hd2);color:#fff;border-bottom:2px solid var(--gold)}
+.hd{max-width:1500px;margin:auto;padding:9px 24px;display:flex;align-items:center;gap:10px}
+.hd img{width:38px;height:38px;border-radius:9px}
+.brand{font:600 16px/1.25 Poppins,"Segoe UI",sans-serif;margin-right:auto;text-align:left;padding:0 0 0 4px}
+.brand span{font-weight:400;font-size:13px;color:#ffffffc4;font-family:"Open Sans","Segoe UI",sans-serif}
+.hb{border:1px solid #ffffff52;border-radius:6px;padding:0 13px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;min-height:38px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:background .15s,border-color .15s}
+.hb:hover{background:#ffffff1c;border-color:#ffffff8c}
+.away #install{display:none}
+body:not(.away) .hd{max-width:1180px}
+
+/* controls */
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:0 17px;font-weight:700;font-size:15px;min-height:44px;color:var(--brand);display:inline-flex;align-items:center;gap:8px;text-decoration:none;box-shadow:var(--sh1);transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--brand)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.btn.pri:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.seg{display:inline-flex;background:var(--soft);border-radius:8px;padding:3px}
+.seg button{padding:0 15px;font-size:15px;min-height:38px;border-radius:6px;color:var(--ink2);transition:color .15s}
+.seg button:hover{color:var(--ink)}
+.seg [aria-pressed=true]{background:var(--panel);color:var(--ink);font-weight:700;box-shadow:0 1px 3px #0000002b}
+[data-theme=dark] .seg [aria-pressed=true]{background:var(--brand);color:var(--on-brand)}
+.htb{background:var(--ht);color:#fff;font:700 11.5px/18px "Open Sans","Segoe UI",sans-serif;letter-spacing:.03em;border-radius:4px;padding:0 6px;white-space:nowrap}
+.lk{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;color:var(--brand);font-weight:700;padding:0;min-height:40px}
+.lk:disabled{opacity:.6}
+
+/* homepage */
+main{width:100%}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{background:linear-gradient(170deg,var(--hd1),var(--hd2));color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;padding:30px 0 26px}
+.top h1{font-size:34px}
+.lede{color:#ffffffd6;margin-top:4px}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.hero .seg{background:#0000003b}
+.hero .seg button{color:#ffffffd6}.hero .seg button:hover{color:#fff}
+.hero .seg [aria-pressed=true]{background:#fff;color:#4E1420}
+.tabs{display:flex;gap:4px}
+.tabs button{padding:0 30px;min-height:50px;font:600 17px Poppins,"Segoe UI",sans-serif;color:#ffffffd6;border-radius:9px 9px 0 0;transition:background .15s}
+.tabs button:hover{background:#ffffff17;color:#fff}
+.tabs [aria-selected=true],.tabs [aria-selected=true]:hover{color:var(--c);background:var(--bg)}
+.pane{display:grid;grid-template-columns:minmax(300px,5fr) 9fr;gap:20px;padding:24px 0 30px;align-items:start}
+.tl{list-style:none;padding:0;display:grid;gap:2px}
+.tl button{width:100%;display:flex;gap:14px;align-items:center;text-align:left;padding:7px 14px;min-height:46px;border-radius:8px;font-weight:400;font-size:16px;line-height:1.3;transition:background .15s}
+.tl button:hover{background:var(--soft)}
+.tl b,.code{color:var(--c);font:600 15px Poppins,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.tl b{min-width:2.3em}
+.tl [aria-current=true],.tl [aria-current=true]:hover{background:var(--c);color:var(--panel);font-weight:700}
+.tl [aria-current=true] b{color:inherit}
+.topic{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh2);padding:24px 26px 14px}
+.th{display:flex;flex-wrap:wrap;gap:14px 20px;justify-content:space-between;align-items:center;padding-bottom:18px}
+.th h2{font-size:23px}.th p{color:var(--ink2);font-size:14.5px;margin-top:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sub{display:flex;gap:16px;align-items:center;padding:9px 12px;margin:0 -12px;min-height:52px;color:var(--ink);text-decoration:none;font-weight:700;border-radius:8px;position:relative;transition:background .15s}
+.sub::before{content:"";position:absolute;left:12px;right:12px;top:0;border-top:1px solid var(--line)}
+.sub:hover{background:var(--s)}
+.code{min-width:3.4em}
+.sub small{margin-left:auto;font-weight:400;color:var(--ink2);font-size:14px;white-space:nowrap;display:flex;gap:10px;align-items:center}
+.sub svg{color:var(--c);flex:none;transition:transform .15s}.sub:hover svg{transform:translateX(3px)}
+.foot{border-top:1px solid var(--line);padding:14px 0 26px;color:var(--ink2);font-size:14px;display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
+.foot p{flex-basis:100%;font-size:13.5px}
+.news{background:var(--gold-soft);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-top:22px}
+.news h2{font-size:19px}
+.news h3{font:700 14px "Open Sans","Segoe UI",sans-serif;letter-spacing:0;margin:12px 0 2px;color:var(--ink2)}
+.news ul{padding-left:20px;margin-bottom:14px}
+
+/* cards and question lists */
+main.wide{flex:1;display:flex;flex-direction:column;max-width:1548px;margin:0 auto;padding:16px 24px 20px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.bar h1{font-size:clamp(22px,2vw,33px)}
+.crumb{font-size:14px;color:var(--ink2);margin-bottom:1px}
+.count{font-weight:700;margin-right:8px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(200px,1fr));flex:1;gap:16px}
+.card{position:relative;perspective:1800px;user-select:none;-webkit-user-select:none}
+.in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh2);padding:16px 24px 46px;display:flex;flex-direction:column;overflow:hidden}
+.back{transform:rotateY(180deg);background:var(--s);border-color:color-mix(in srgb,var(--c) 35%,transparent)}
+.card:hover .front{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.n{display:flex;gap:10px;align-items:center;min-height:34px}
+.n>b{font:600 16px/34px Poppins,"Segoe UI",sans-serif;min-width:34px;height:34px;border-radius:17px;text-align:center;background:var(--s);color:var(--c)}
+.back .n>b{background:var(--c);color:var(--panel);padding:0 14px;font-size:14px}
+.src{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.tx{flex:1;display:flex;align-items:center;font-size:clamp(17px,1.75vw,34px);line-height:1.34;overflow-wrap:break-word}
+.front .tx{font-family:Poppins,"Segoe UI",sans-serif;font-weight:600;letter-spacing:-.01em}
+.hit{position:absolute;inset:0;width:100%;border-radius:14px}
+.tool{position:absolute;z-index:2;color:var(--ink2);font-size:13.5px;padding:0 10px;min-height:36px;border-radius:6px;display:inline-flex;gap:6px;align-items:center;transition:background .15s}
+.tool:hover{background:var(--soft);color:var(--ink)}
+.grip{top:14px;right:12px;touch-action:none;cursor:grab}
+.bin{bottom:9px;right:12px}
+.drag{z-index:9;pointer-events:none}.drag .face{box-shadow:var(--sh3)}
+.over .face{outline:3px dashed var(--gold);outline-offset:-3px}
+.empty{padding:70px 20px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.empty p{margin-bottom:14px}
+.pbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:21px;padding:0 16px;min-height:42px;font-size:15px;display:inline-flex;gap:8px;align-items:center;transition:border-color .15s}
+.chip b{color:var(--c)}.chip:hover{border-color:var(--c)}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--panel);font-weight:700}
+.chip[aria-pressed=true] b{color:inherit}
+.chip em{font:700 13px/22px "Open Sans","Segoe UI",sans-serif;background:var(--gold);color:#1D2420;min-width:22px;border-radius:11px;text-align:center;margin-right:-6px}
+.main2{font-size:22px}
+.grp{font-size:16px;margin:18px 0 8px;color:var(--c)}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:8px}
+.pick{position:relative;display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:54px;font-size:16.5px;line-height:1.35;cursor:pointer;transition:border-color .15s}
+.pick:hover{border-color:var(--c)}
+.pick input{position:absolute;opacity:0}
+.pick i{flex:none;width:28px;height:28px;border:1.5px solid var(--ink2);border-radius:7px;font:600 15px/25px Poppins,"Segoe UI",sans-serif;text-align:center}
+.pick:has(:checked){background:var(--s);border-color:var(--c)}
+.pick:has(:checked) i{background:var(--c);border-color:var(--c);color:var(--panel)}
+.pick:has(:disabled){opacity:.5;cursor:default;border-color:var(--line)}
+.pick:has(:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.pick .tag{margin-left:auto;flex:none}
+
+/* settings */
+dialog{margin:auto;width:min(580px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:24px 28px;box-shadow:var(--sh3)}
+dialog::backdrop{background:#0d1612a6}
+dialog h2{font-size:23px}dialog h3{font-size:15px;margin:20px 0 7px}
+dialog p{font-size:14px;color:var(--ink2)}
+.dt{display:flex;justify-content:space-between;align-items:center}
+.bl{list-style:none;padding:0;margin-bottom:10px}.bl li{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);font-size:15px}
+.ver{border-top:1px solid var(--line);margin-top:22px;padding-top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:230px;flex:none}.pane{grid-template-columns:1fr}.hb span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.tabs button{flex:1;padding:0 6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* KS5 additions */
+.tl{position:static}.topic{position:sticky;top:16px}
+.gh{font:700 13px "Open Sans","Segoe UI",sans-serif;color:var(--ink2);padding:14px 14px 4px}.gh:first-child{padding-top:2px}
+.tl b{min-width:3.1em}.code{min-width:4.2em}
+.tabs button{padding:0 26px}
+.tg{display:inline-block;font:700 11.5px/19px "Open Sans","Segoe UI",sans-serif;border-radius:4px;padding:0 7px;white-space:nowrap;background:var(--soft);color:var(--ink2)}
+.tg.b{background:#DCE8F5;color:#1B4E80}.tg.g{background:#DCEFE3;color:#17603F}.tg.r{background:#F8E0E4;color:#8A2238}.tg.m{background:#F8EBC9;color:#75530B}
+[data-theme=dark] .tg.b{background:#1B3148;color:#A5CDF2}[data-theme=dark] .tg.g{background:#17382A;color:#8EDCB2}[data-theme=dark] .tg.r{background:#43202A;color:#F3AFBC}[data-theme=dark] .tg.m{background:#3B3115;color:#EBCF85}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;flex-basis:100%;padding-bottom:10px}
+.n{flex-wrap:wrap;gap:4px 8px;padding-right:74px}
+.tx{min-height:0;min-width:0}
+.front .tx{font-size:clamp(17px,1.6vw,32px)}
+.bd{flex:1;min-height:0;display:flex;gap:14px}.bd .tx{font-size:clamp(16px,1.5vw,28px)}
+.fig .tx{flex:1 1 0}.bd{margin-top:6px}
+.fig[data-lay^=wide]{flex-direction:column;gap:8px}
+[data-lay=side] .pic{flex:0 0 50%}[data-lay="side less"] .pic{flex:0 0 40%}
+[data-lay=wide] .pic{flex:0 0 62%}[data-lay="wide big"] .pic{flex:0 0 76%}[data-lay="wide less"] .pic{flex:0 0 48%}
+[data-lay=none] .pic{display:none}.see .back{padding-bottom:52px}.see.flip .big{background:var(--c);color:var(--panel);font-weight:700}
+.pic{min-width:0;min-height:0;background:#FCFBF8;border-radius:8px;padding:4px;display:flex}
+.pic svg{width:100%;height:100%;display:block}
+.face{padding-bottom:42px}
+.big{bottom:9px;left:16px}
+#zoom{width:min(1700px,96vw);height:94vh;max-height:none;padding:22px 34px 28px}
+#zoom[open]{display:flex;flex-direction:column}
+#zoom .acts{display:flex;gap:8px}#zoom .n{padding:0}#zoom .n>b{background:var(--c);color:var(--panel);padding:0 14px}
+#zoom h2{font-size:clamp(22px,2vw,36px);margin:14px 0 12px;color:var(--c)}
+#zoom h2.solo{flex:1;display:flex;align-items:center;font-size:clamp(34px,4.2vw,80px);color:var(--ink)}
+.zb{flex:1;min-height:0;display:flex;gap:26px}.zb .tx{font-size:clamp(24px,2.7vw,52px)}
+.zb.fig .tx{font-size:clamp(20px,2.1vw,40px)}.zb .pic{padding:12px}
+.pick span em{display:block;font-style:normal;color:var(--ink2);font-size:15px;margin-top:4px}
+.pick small.tag{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:150px;color:var(--ink2)}
+.hero .seg [aria-pressed=true]:hover{color:#4E1420}
+.pick>i{align-self:flex-start}
+</style>
+</head>
+<body>
+<header><div class="hd"><img src="icon-192.png" alt=""><button class="brand" id="home"><span>Waddesdon Science</span><br>KS5 Starter Flashcards</button>
+<button class="hb" id="install" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Install</span></button>
+<button class="hb" id="hp" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M6 9.500V20h12V9.500"/></svg><span>Homepage</span></button>
+<button class="hb" id="fs"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full page</span></button>
+<button class="hb" id="set"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><span>Settings</span></button>
+<button class="hb" id="theme"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span>Dark mode</span></button></div></header>
+<main id="app"></main><dialog id="dlg" aria-labelledby="dh"></dialog><dialog id="zoom" aria-labelledby="zh"></dialog><div class="sr" aria-live="polite" id="say"></div>
+<script src="biology.js"></script>
+<script src="chemistry.js"></script>
+<script src="physics.js"></script>
+<script src="applied.js"></script>
+<script src="diagrams.js"></script>
+<script src="structures.js"></script>
+<script id="main">
+"use strict";
+const $=s=>document.querySelector(s),app=$("#app"),KEY="wadd-ks5";
+const SUBJ=["Biology","Chemistry","Physics","Applied"];
+const NAMES={Biology:"A-level Biology",Chemistry:"A-level Chemistry",Physics:"A-level Physics",Applied:"Applied Science"};
+const SPEC={Biology:"AQA 7401 and 7402",Chemistry:"AQA 7404 and 7405",Physics:"AQA 7407 and 7408",Applied:"OCR H151"};
+const UNITS={F180:"Fundamentals of science",F181:"Science in society",F182:"Investigating science",F185:"Forensic biology",F186:"Medical physics"};
+const TAGS={ms:["Maths","calculation needed","m"],ext:["Extended","longer, linked explanation","x"],eq:["Data sheet","equation is in the data and formulae booklet","b"],eqr:["Recall","equation or rule students must memorise","r"],fav:["Exam favourite","definition that examiners often reward","r"],
+ given:["Given","information given in the exam","b"],mech:["Mechanism","mechanism, equation or structure","r"],pr:["Practical","practical technique","g"],nea:["NEA","feeds a centre-assessed task","r"]};
+const tag=k=>TAGS[k]||(/^rp\d+$/.test(k)?["RP"+k.slice(2),"required practical","g"]:null);
+const chips=q=>(q[2]||"").split(" ").map(k=>[k,tag(k)]).filter(x=>x[1]).map(([,t])=>`<span class="tg ${t[2]}">${t[0]}</span>`).join("");
+let S={level:"A",unit:"F180",subj:"Physics",open:"",bin:{},theme:""};
+let isNew=true;
+try{const x=localStorage.getItem(KEY);if(x){isNew=false;Object.assign(S,JSON.parse(x))}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const inLevel=x=>S.level==="A"||!x.al;
+const subsOf=t=>t.st.filter(inLevel);
+const topicsOf=(s,unit)=>BANKS.filter(t=>t.s===s&&inLevel(t)&&(s!=="Applied"||t.unit===(unit||S.unit)));
+const code=x=>x.c.replace(/^F\d+-/,"").replace(/^DEF\.?/,"")||"Def";
+const figure=q=>q[3]&&DIAGRAMS[q[3]];
+let cur=null,cards=[],up=[],picking=false,chosen=[],own=false,ptopic=null,list=[],viaHome=false,answers=false;
+/* where each question lives: its subtopic, topic and saved name, so a starter can mix subtopics */
+const HOME=new Map();for(const t of BANKS)for(const u of t.st)for(const q of u.q)HOME.set(q,{t,u,id:t.s[0]+u.c});
+
+/* addresses: #P/3.4.1.2 opens a subtopic, #P/3.4 a whole topic, #A/F186-1.2 an Applied Science subtopic,
+   and adding /choose opens the question list. They can all be linked from a lesson slide */
+function route(){
+  const m=location.hash.match(/^#([BCPA])\/([\w.-]+?)(\/choose)?$/);cur=null;picking=false;cards=[];up=[];chosen=[];own=false;answers=false;
+  if(m)for(const t of BANKS)if(t.s[0]===m[1]){if(t.c===m[2])cur={topics:[t],u:null};for(const u of t.st)if(u.c===m[2])cur={topics:[t],u}}
+  if(cur){const t=cur.topics[0];S.subj=t.s;S.open=t.s[0]+t.c;if(t.unit)S.unit=t.unit;if(t.al||cur.u&&cur.u.al)S.level="A";save();if(m[3]){picking=viaHome=true;ptopic=t}else deal([])}
+  render();scrollTo(0,0);if(ready)applyUpdate();
+}
+const scope=()=>cur.u?[cur.u]:cur.topics.flatMap(subsOf);
+const idOf=u=>HOME.get(u.q[0]).id;
+const isBinned=q=>{const h=HOME.get(q);return (S.bin[h.id]||[]).includes(q[0])};
+const binCount=()=>scope().reduce((n,u)=>n+(S.bin[idOf(u)]||[]).length,0);
+function unbin(q){const h=HOME.get(q),left=(S.bin[h.id]||[]).filter(x=>x!==q[0]);if(left.length)S.bin[h.id]=left;else delete S.bin[h.id]}
+const place=t=>NAMES[t.s]+(t.unit?" · "+t.unit:"");
+/* choosing your own questions: chosen holds them in the order they were ticked */
+function picker(){
+  const one=cur.u,t=one?cur.topics[0]:ptopic,groups=one?[one]:subsOf(t),T=topicsOf(t.s,t.unit),many=T.length>14;list=groups.flatMap(u=>u.q);
+  const row=q=>`<label class="pick"><input type="checkbox" data-q="${list.indexOf(q)}"><i aria-hidden="true"></i><span>${esc(q[0])}${answers?`<em>${esc(q[1])}</em>`:""}</span><small class="tag">${chips(q)}${figure(q)?`<span class="tg dg">Diagram</span>`:""}${isBinned(q)?"Binned":""}</small></label>`;
+  app.innerHTML=`<div class="bar pbar"><div><p class="crumb">${place(t)}${one?" · "+code(one)+" "+esc(one.t):""}</p><h1>Choose up to six questions</h1></div>
+  <div class="acts"><span class="count" id="pn"></span><button class="btn" id="px">Cancel</button><button class="btn" id="pa">${answers?"Hide":"Show"} answers</button><button class="btn" id="pc">Clear</button><button class="btn pri" id="pg"></button></div></div>`+
+  (one?"":`<div class="chips" role="group" aria-label="Topic">${T.map(x=>`<button class="chip" data-chip="${x.c}" aria-pressed="${x===t}" aria-label="${code(x)} ${esc(x.t)}" title="${esc(x.t)}"><b>${code(x)}</b>${many&&x!==t?"":`<span>${esc(x.t)}</span>`}<em hidden></em></button>`).join("")}</div><h2 class="main2">${code(t)} ${esc(t.t)}</h2>`)+
+  groups.map(u=>(one?"":`<h3 class="grp">${code(u)} ${esc(u.t)}</h3>`)+`<div class="picks">${u.q.map(row).join("")}</div>`).join("");
+  ticks();
+}
+function ticks(){const n=chosen.length;
+  document.querySelectorAll("[data-q]").forEach(x=>{const k=chosen.indexOf(list[x.dataset.q]);x.checked=k>-1;x.disabled=k<0&&n>5;x.nextElementSibling.textContent=k<0?"":k+1});
+  document.querySelectorAll("[data-chip]").forEach(x=>{const c=chosen.filter(q=>HOME.get(q).t.c===x.dataset.chip).length,e=x.querySelector("em");e.hidden=!c;e.textContent=c});
+  $("#pn").textContent=n+" of 6 chosen";$("#pg").textContent=n?`Show ${n} question${n>1?"s":""}`:"Show questions";$("#pg").disabled=$("#pc").disabled=!n}
+app.addEventListener("change",e=>{if(!e.target.dataset.q)return;const q=list[e.target.dataset.q];
+  chosen=e.target.checked?chosen.concat([q]).slice(0,6):chosen.filter(x=>x!==q);ticks();$("#say").textContent=chosen.length+" of 6 chosen"});
+const pool=()=>scope().flatMap(u=>u.q).filter(q=>!isBinned(q));
+function deal(avoid){const p=pool(),fresh=mix(p.filter(q=>!avoid.includes(q))),old=mix(p.filter(q=>avoid.includes(q)));
+  cards=fresh.concat(old).slice(0,6);up=cards.map(()=>false);own=false}
+
+/* ---------- updates ----------
+   Every file is saved on the device, so the app opens straight away and works offline. When it opens, when you come
+   back to it and every 30 minutes, it asks GitHub when the app was last published. If that is newer, it saves the new
+   files and reloads, but never while question cards are on screen: it waits for the homepage.
+   whatsnew.json holds the notes. Changed questions are spotted by comparing a short code for each subtopic. */
+const HOSTED=location.protocol.startsWith("http");
+let LOG=[],changed=[],newsOpen=false,ready=false,checking=false,lastCheck=0,published=NaN;
+const hash=x=>{let h=5381;const s=JSON.stringify(x);for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+let CODES=null;const codes=()=>CODES||(CODES=Object.fromEntries(BANKS.flatMap(t=>t.st.map(u=>[t.s[0]+u.c,hash(u.q)]))));
+const latest=()=>LOG.reduce((m,e)=>Math.max(m,e.id),0);
+function markSeen(){S.seen=Math.max(S.seen||0,latest());S.codes=codes();changed=[];save()}
+async function loadNews(){
+  try{LOG=(await(await fetch("whatsnew.json")).json()).sort((a,b)=>b.id-a.id)}catch(e){}
+  if(isNew){isNew=false;markSeen()}
+  else if(!S.codes){S.codes=codes();save()}
+  const now=codes();changed=[];
+  for(const t of BANKS)for(const u of t.st){const id=t.s[0]+u.c;if(S.codes[id]!==now[id])changed.push(`${place(t)} ${code(u)} ${u.t}`)}
+  showNews();
+}
+function showNews(){
+  const box=$("#news");if(!box)return;
+  const fresh=LOG.filter(e=>e.id>(S.seen||0)),list=newsOpen?LOG.slice(0,8):fresh;
+  box.hidden=!newsOpen&&!fresh.length&&!changed.length;if(box.hidden){box.innerHTML="";box.className="";return}
+  box.className="news";
+  const ul=a=>`<ul>${a.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`;
+  box.innerHTML=`<h2>What’s new</h2>`+(changed.length?`<h3>Questions updated</h3>`+ul(changed.slice(0,8).concat(changed.length>8?[`and ${changed.length-8} more subtopics`]:[])):"")+
+   list.map((e,i)=>(i&&list[i-1].date===e.date?"":(i?"</ul>":"")+`<h3>${esc(e.date)}</h3><ul>`)+e.notes.map(n=>`<li>${esc(n)}</li>`).join("")).join("")+(list.length?"</ul>":"")+(list.length||changed.length?"":"<p>No notes could be loaded. Try again when you’re online.</p>")+`<button class="btn" id="nk">${newsOpen?"Close":"Got it"}</button>`;
+}
+const status=t=>{const e=$("#cs");if(e)e.textContent=t};
+const when=res=>Date.parse(res.headers.get("last-modified")||"");
+async function check(asked){
+  if(!HOSTED||checking)return;checking=true;lastCheck=Date.now();
+  if(asked){status("Checking…");$("#cu").disabled=true}
+  let msg="You have the latest version.";
+  try{
+    const get=async(f,method)=>{const res=await fetch(f+(f.includes("?")?"&":"?")+"fresh="+Date.now(),{method,cache:"no-store",signal:AbortSignal.timeout(60000)});if(!res.ok)throw 0;return res};
+    const live=when(await get("./","HEAD"));
+    if(live>published){
+      const k=(await caches.keys()).filter(n=>n.startsWith("wadd-ks5-")).pop();
+      if(k){const c=await caches.open(k),own=await c.match("./");
+        if(!(own&&when(own)>=live)){
+          const files=(await c.keys()).map(q=>q.url).filter(u=>!/\.(png|woff2)$/.test(u)),got=await Promise.all(files.map(f=>get(f,"GET")));
+          await Promise.all(files.map((f,i)=>c.put(f,got[i])))}
+        ready=true;msg="Updating…"}
+      else if(asked){ready=true;msg="Updating…"}
+    }
+  }catch(e){msg="Couldn’t check. Make sure you’re online and try again."}
+  checking=false;
+  if(asked){status(msg);const b=$("#cu");if(b)b.disabled=false}
+  if(ready)applyUpdate(asked);
+}
+function applyUpdate(asked){
+  if(cur||dlg.open)return;
+  let last=0;try{last=+sessionStorage.getItem("wadd-ks5-upd")||0;if(!asked&&Date.now()-last<60000)return;sessionStorage.setItem("wadd-ks5-upd",Date.now())}catch(e){}
+  location.reload();
+}
+
+const title=()=>cur.u?cur.u.t:cur.topics.length>1?`Mixed ${NAMES[cur.topics[0].s]}`:cur.topics[0].t;
+function render(){document.title=(cur?title()+" · ":"")+"Waddesdon Science · KS5 Starter Flashcards";app.className=cur?"wide "+cur.topics[0].s:"home";
+  $("#hp").hidden=!cur;document.body.classList.toggle("away",!!cur);cur?picking?picker():starter():home()}
+const seg=(name,opts,val)=>`<div class="seg" role="group" aria-label="${name}">${opts.map(([v,l,h])=>`<button data-${name.toLowerCase()}="${v}" aria-pressed="${v===val}"${h?` title="${h}"`:""}>${l}</button>`).join("")}</div>`;
+const levelSeg=()=>seg("Level",[["AS","AS content","First-year topics only"],["A","Full A-level","Every topic"]],S.level);
+const unitSeg=()=>seg("Unit",Object.keys(UNITS).map(u=>[u,u,UNITS[u]]),S.unit);
+const ARROW='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const plural=(n,w)=>`${n.toLocaleString("en-GB")} ${w}${n===1?"":"s"}`;
+const count=U=>U.reduce((a,u)=>a+u.q.length,0);
+function home(){
+  const s=S.subj,T=topicsOf(s),t=T.find(x=>s[0]+x.c===S.open)||T[0],at=`#${s[0]}/`,all=T.flatMap(subsOf),U=subsOf(t);
+  const used=new Set(all.flatMap(u=>u.q).flatMap(q=>(q[2]||"").split(" ")).map(k=>/^rp\d/.test(k)?"rp1":k));
+  const key=[...Object.keys(TAGS),"rp1"].filter(k=>used.has(k)).map(k=>{const g=k==="rp1"?["RP","required practical","g"]:TAGS[k];return `<span><span class="tg ${g[2]}">${g[0]}</span> ${g[1]}</span>`}).join("");
+  app.innerHTML=`<div class="hero"><div class="w"><div class="top"><div><h1>Choose a KS5 starter</h1><p class="lede">${s==="Applied"?`${S.unit}: ${UNITS[S.unit]}`:"Six questions on the board, ready to project."}</p></div><div class="sw">${s==="Applied"?unitSeg():levelSeg()}</div></div>
+  <div class="tabs" role="tablist" aria-label="Subject">${SUBJ.map(x=>`<button role="tab" class="${x}" data-subj="${x}" id="tab-${x}" aria-controls="panel" aria-selected="${x===s}" tabindex="${x===s?0:-1}">${x==="Applied"?"Applied Science":x}</button>`).join("")}</div></div></div>
+  <div class="w"><div id="news" hidden></div>
+  <div class="pane ${s}" role="tabpanel" id="panel" aria-labelledby="tab-${s}">
+  <ul class="tl" aria-label="${NAMES[s]} topics">${T.map((x,i)=>(x.g&&(!i||T[i-1].g!==x.g)?`<li class="gh">${esc(x.g)}</li>`:"")+`<li><button data-topic="${s[0]+x.c}"${x===t?` aria-current="true"`:""}><b>${code(x)}</b>${esc(x.t)}</button></li>`).join("")}</ul>
+  <section class="topic" aria-labelledby="tt"><div class="th"><div><h2 id="tt">${esc(t.t)}</h2><p>${plural(U.length,"subtopic")}, ${plural(count(U),"question")}</p></div>
+  <div class="acts whole"><a class="btn" href="${at+t.c}/choose">Choose questions</a><a class="btn pri" href="${at+t.c}">Random six</a></div></div>`+
+  U.map(u=>{const d=u.q.filter(figure).length;return `<a class="sub" href="${at+u.c}"><span class="code">${code(u)}</span>${esc(u.t)}<small>${d?`<span class="tg dg">${plural(d,"diagram")}</span>`:""}${plural(u.q.length,"question")}${ARROW}</small></a>`}).join("")+
+  `</section></div>
+  <footer class="foot">${key?`<div class="key"><b>Card labels</b>${key}</div>`:""}${HOSTED?`<span data-ver></span><button class="lk" id="cu">Check for updates</button><button class="lk" id="wn">What’s new</button><span id="cs" role="status"></span>`:""}
+  <p>${plural(count(all),"question")} in ${plural(all.length,"subtopic")}, for ${s==="Applied"?`${S.unit} ${UNITS[S.unit]} (OCR Applied Science, H151)`:`${NAMES[s]} (${SPEC[s]})`}. Settings and binned questions are saved on this device only.</p></footer></div>`;
+  showNews();showVersion();
+}
+/* the version is the date and time GitHub last published the app */
+let VERSION="";
+const showVersion=()=>document.querySelectorAll("[data-ver]").forEach(e=>{e.textContent=VERSION?"Version: "+VERSION:"";e.hidden=!VERSION});
+async function loadVersion(){
+  try{published=when(await fetch("./"));
+    if(!isNaN(published))VERSION=new Date(published).toLocaleString("en-GB",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Europe/London"}).replace(" at ",", ")}catch(e){}
+  if(!VERSION&&LOG[0])VERSION=LOG[0].date;showVersion();
+}
+const I=(d,w=15)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const DOTS='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="5" r="2.200"/><circle cx="16" cy="5" r="2.200"/><circle cx="8" cy="12" r="2.200"/><circle cx="16" cy="12" r="2.200"/><circle cx="8" cy="19" r="2.200"/><circle cx="16" cy="19" r="2.200"/></svg>';
+function starter(){
+  const b=binCount(),src=q=>cur.u?"":`<span class="src">${code(HOME.get(q).u)}</span>`,t=cur.topics[0];
+  app.innerHTML=`<div class="bar"><div><p class="crumb">${place(t)} · ${cur.u?code(cur.u):cur.topics.length>1?cur.topics.map(code).join(", "):code(t)+" whole topic"}</p><h1>${esc(title())}</h1></div>
+  <div class="acts"><button class="btn" id="ch">Choose questions</button>${b?`<button class="btn" id="rs" aria-label="Restore binned questions">Restore ${b}</button>`:""}${cards.length?`<button class="btn" id="sh">Shuffle</button><button class="btn pri" id="rv"></button>`:""}</div></div>`+
+  (cards.length?`<div class="grid">${cards.map((c,i)=>{const f=figure(c);return `<div class="card${up[i]?" flip":""}" data-i="${i}"><div class="in" aria-hidden="true">
+  <div class="face front"><div class="n"><b>${i+1}</b>${src(c)}${chips(c)}</div><div class="tx">${esc(c[0])}</div></div>
+  <div class="face back"><div class="n"><b>Answer ${i+1}</b>${src(c)}</div><div class="bd${f?" fig":""}"><div class="tx">${esc(c[1])}</div>${f?`<div class="pic">${f.svg}</div>`:""}</div></div></div>
+  <button class="hit"></button><button class="tool grip" aria-label="Move card ${i+1}: drag, or use the arrow keys">${DOTS}Drag</button><button class="tool big" aria-label="Enlarge card ${i+1}">${I('<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>')}<span>Enlarge</span></button><button class="tool bin" aria-label="Bin question ${i+1}">${I('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>')}Bin</button></div>`}).join("")}</div>`
+  :`<div class="empty"><p>Every question here has been binned.</p></div>`);
+  labels();fit();
+}
+function labels(){document.querySelectorAll(".card").forEach((el,i)=>{el.classList.toggle("flip",up[i]);
+  el.querySelector(".hit").setAttribute("aria-label",up[i]?`Answer ${i+1}: ${cards[i][1]}`:`Question ${i+1}: ${cards[i][0]} Show answer`)});
+  if($("#rv"))$("#rv").textContent=up.every(Boolean)?"Hide answers":"Reveal all"}
+/* shrink any text that would spill out of its card */
+const spills=x=>x.scrollHeight>x.clientHeight+1||x.scrollWidth>x.clientWidth+1;
+function shrink(x,min){x.style.fontSize="";let s=parseFloat(getComputedStyle(x).fontSize);while(s>min&&spills(x))x.style.fontSize=(s-=.5)+"px";return !spills(x)}
+/* a card with a diagram tries each layout and keeps the one that shows the diagram largest with readable words.
+   If the answer is too long for any of them, the diagram becomes a button that opens it large */
+const LAYOUTS=["wide big","wide","wide less","side","side less"];
+function arrange(b,min){const x=b.querySelector(".tx"),p=b.querySelector(".pic"),v=p.firstElementChild.viewBox.baseVal,r=v.width/v.height;let best="",top=0;
+  for(const k of LAYOUTS){b.dataset.lay=k;if(!shrink(x,min))continue;const w=Math.min(p.clientWidth-8,(p.clientHeight-8)*r),n=w*Math.sqrt(parseFloat(x.style.fontSize||getComputedStyle(x).fontSize));if(n>top){top=n;best=k}}
+  b.dataset.lay=best||"none";shrink(x,best?min:10.5);return !!best}
+function fit(){document.querySelectorAll(".card").forEach(el=>{
+  shrink(el.querySelector(".front .tx"),12);
+  const b=el.querySelector(".bd"),g=el.querySelector(".big span");
+  if(!b.classList.contains("fig"))return shrink(b.firstElementChild,10.5);
+  el.classList.remove("see");const ok=arrange(b,Math.max(14,20*Math.min(innerWidth/1920,innerHeight/1080)))||arrange(b,14);
+  g.textContent=ok?"Enlarge":"See diagram";if(!ok){el.classList.add("see");shrink(b.firstElementChild,10.5)}})}
+function swap(a,b){[cards[a],cards[b]]=[cards[b],cards[a]];[up[a],up[b]]=[up[b],up[a]];starter()}
+
+/* one card, as large as the screen allows */
+const zoom=$("#zoom");let zi=0;
+function enlarge(i){zi=i;const c=cards[i],f=up[i]&&figure(c),t=HOME.get(c).t;zoom.className=t.s;
+  zoom.innerHTML=`<div class="dt"><div class="n"><b>${up[i]?"Answer ":""}${i+1}</b>${chips(c)}</div><div class="acts"><button class="btn" id="zp" aria-label="Previous card">Previous</button><button class="btn" id="zn" aria-label="Next card">Next</button><button class="btn pri" id="za">${up[i]?"Hide answer":"Show answer"}</button><button class="btn" id="zx">Close</button></div></div>
+  <h2 id="zh"${up[i]?"":' class="solo"'}>${esc(c[0])}</h2>${up[i]?`<div class="zb${f?" fig":""}"><div class="tx">${esc(c[1])}</div>${f?`<div class="pic">${f.svg}</div>`:""}</div>`:""}`;
+  if(!zoom.open)zoom.showModal();
+  const b=zoom.querySelector(".zb");if(b){if(b.classList.contains("fig"))arrange(b,18);else shrink(b.firstElementChild,16)}
+}
+zoom.addEventListener("click",e=>{const x=e.target.closest("button");if(e.target===zoom||x&&x.id==="zx")return zoom.close();if(!x)return;const n=cards.length;
+  if(x.id==="za"){up[zi]=!up[zi];labels();enlarge(zi)}else enlarge((zi+(x.id==="zn"?1:n-1))%n);$("#"+x.id).focus()});
+zoom.addEventListener("close",()=>{const b=document.querySelectorAll(".big")[zi];if(b)b.focus()});
+
+function setLevel(v){if(v===S.level)return;S.level=v;save();if(cur)location.hash="";else home()}
+function setUnit(v){if(v===S.unit)return;S.unit=v;S.open="";save();if(cur)location.hash="";else home()}
+function setSubj(v){S.subj=v;save();home();$("#tab-"+v).focus({preventScroll:true})}
+
+/* ---------- settings ---------- */
+const dlg=$("#dlg");
+function settings(){
+  const L=[];for(const t of BANKS)for(const u of t.st){const id=t.s[0]+u.c,b=(S.bin[id]||[]).length;if(b)L.push([id,`${place(t)} ${code(u)} ${u.t}`,b])}
+  dlg.innerHTML=`<div class="dt"><h2 id="dh">Settings</h2><button class="btn" id="dx">Close</button></div>
+  <h3>A-level topics to show</h3>${levelSeg()}<h3>Applied Science unit</h3>${unitSeg()}
+  <h3>Appearance</h3>${seg("Look",[["","Match device"],["light","Light"],["dark","Dark"]],S.theme)}
+  <h3>Binned questions</h3>${L.length?`<ul class="bl">${L.map(([id,n,b])=>`<li><span>${esc(n)}: ${b} binned</span><button class="lk" data-restore="${id}" aria-label="Restore ${esc(n)}">Restore</button></li>`).join("")}</ul>${L.length>1?`<button class="btn" data-restore="all">Restore all</button>`:""}`:"<p>None. Questions you bin while running a starter are listed here.</p>"}<p class="ver" data-ver hidden></p>`;showVersion();
+  if(!dlg.open)dlg.showModal();
+}
+$("#set").onclick=settings;
+dlg.addEventListener("click",e=>{
+  const x=e.target.closest("button"),d=x?x.dataset:{};
+  if(e.target===dlg||x&&x.id==="dx")return dlg.close();if(!x)return;let f="#dx";
+  if(d.level){setLevel(d.level);f=`[data-level="${d.level}"]`}
+  else if(d.unit){setUnit(d.unit);f=`[data-unit="${d.unit}"]`}
+  else if("look" in d){S.theme=d.look;save();theme();f=`[data-look="${d.look}"]`}
+  else if(d.restore){if(d.restore==="all")S.bin={};else delete S.bin[d.restore];save();if(cur&&!picking){if(!cards.length)deal([]);starter()}else if(picking)picker()}
+  settings();dlg.querySelector(f).focus();
+});
+
+let drag=null,quiet=false;
+app.addEventListener("click",e=>{
+  if(quiet){quiet=false;e.preventDefault();return}
+  const x=e.target.closest("button");if(!x)return;const card=x.closest(".card"),i=card?+card.dataset.i:0;
+  if(x.id==="cu")check(true);
+  else if(x.id==="wn"){newsOpen=true;showNews();$("#news").scrollIntoView({block:"center"});$("#nk").focus({preventScroll:true})}
+  else if(x.id==="nk"){newsOpen=false;markSeen();showNews()}
+  else if(x.dataset.level){setLevel(x.dataset.level);$(`[data-level=${S.level}]`).focus()}
+  else if(x.dataset.unit){setUnit(x.dataset.unit);$(`[data-unit=${S.unit}]`).focus()}
+  else if(x.dataset.topic){S.open=x.dataset.topic;save();const y=scrollY;home();scrollTo(0,y);$(`[data-topic="${S.open}"]`).focus({preventScroll:true})}
+  else if(x.dataset.subj)setSubj(x.dataset.subj);
+  else if(x.id==="ch"){picking=true;viaHome=false;chosen=own?cards.slice():[];ptopic=own&&cards.length?HOME.get(cards[0]).t:cur.topics[0];picker();scrollTo(0,0);$("#px").focus()}
+  else if(x.dataset.chip){ptopic=BANKS.find(t=>t.s===ptopic.s&&t.c===x.dataset.chip);picker();scrollTo(0,0);$(`[data-chip="${ptopic.c}"]`).focus()}
+  else if(x.id==="px"){if(viaHome)location.hash="";else{picking=false;starter();$("#ch").focus()}}
+  else if(x.id==="pa"){answers=!answers;const y=scrollY;picker();scrollTo(0,y);$("#pa").focus()}
+  else if(x.id==="pc"){chosen=[];ticks();$("#px").focus()}
+  else if(x.id==="pg"){picking=false;cards=chosen.slice();up=cards.map(()=>false);own=true;cards.forEach(unbin);save();
+    if(!cur.u){const T=BANKS.filter(t=>cards.some(q=>HOME.get(q).t===t));cur={topics:T,u:null};history.replaceState(null,"",`#${T[0].s[0]}/${T[0].c}`)}
+    render();scrollTo(0,0);$("#ch").focus()}
+  else if(x.id==="sh"){deal(cards);starter();$("#sh").focus()}
+  else if(x.id==="rv"){up=up.map((_,k,a)=>!a.every(Boolean));labels()}
+  else if(x.id==="rs"){scope().forEach(u=>delete S.bin[idOf(u)]);save();deal([]);starter()}
+  else if(x.classList.contains("hit")){up[i]=!up[i];labels();$("#say").textContent=up[i]?cards[i][1]:""}
+  else if(x.classList.contains("big"))enlarge(i);
+  else if(x.classList.contains("bin")){
+    const h=HOME.get(cards[i]);S.bin[h.id]=(S.bin[h.id]||[]).concat(cards[i][0]);save();
+    const next=mix(pool().filter(q=>!cards.includes(q)))[0];
+    if(next){cards[i]=next;up[i]=false}else{cards.splice(i,1);up.splice(i,1)}
+    starter();const f=document.querySelectorAll(".bin")[i];if(f)f.focus()}
+});
+app.addEventListener("keydown",e=>{const v=e.target.dataset.subj;if(!v)return;const n=SUBJ.length;
+  const j={ArrowLeft:SUBJ.indexOf(v)+n-1,ArrowRight:SUBJ.indexOf(v)+1,Home:0,End:n-1}[e.key];if(j!==undefined){e.preventDefault();setSubj(SUBJ[j%n])}});
+app.addEventListener("keydown",e=>{if(!e.target.classList.contains("grip"))return;
+  const i=+e.target.closest(".card").dataset.i,j=i+({ArrowLeft:-1,ArrowRight:1,ArrowUp:-3,ArrowDown:3}[e.key]||0);
+  if(j!==i&&cards[j]){e.preventDefault();swap(i,j);document.querySelectorAll(".grip")[j].focus()}});
+app.addEventListener("pointerdown",e=>{quiet=false;const c=e.target.closest(".card");if(!c||e.button||e.target.closest(".bin,.big"))return;
+  if(e.pointerType!=="mouse"&&!e.target.closest(".grip"))return;drag={c,x:e.clientX,y:e.clientY,on:false,to:null}});
+addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.on&&Math.hypot(dx,dy)<8)return;drag.on=true;drag.c.classList.add("drag");drag.c.style.transform=`translate(${dx}px,${dy}px)`;
+  const h=document.elementFromPoint(e.clientX,e.clientY),t=h&&h.closest(".card");if(t!==drag.to){drag.to&&drag.to.classList.remove("over");drag.to=t;t&&t.classList.add("over")}});
+const drop=ok=>{if(!drag)return;const d=drag;drag=null;if(!d.on)return;quiet=true;setTimeout(()=>quiet=false,50);
+  d.c.classList.remove("drag");d.c.style.transform="";if(d.to)d.to.classList.remove("over");if(ok&&d.to&&d.to!==d.c)swap(+d.c.dataset.i,+d.to.dataset.i)};
+addEventListener("pointerup",()=>drop(true));addEventListener("pointercancel",()=>drop(false));
+
+const dark=()=>S.theme?S.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+function theme(){document.documentElement.dataset.theme=dark()?"dark":"light";$("#theme span").textContent=dark()?"Light mode":"Dark mode"}
+$("#theme").onclick=()=>{S.theme=dark()?"light":"dark";save();theme()};
+$("#home").onclick=$("#hp").onclick=()=>{location.hash=""};
+$("#fs").hidden=!document.documentElement.requestFullscreen;
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.addEventListener("fullscreenchange",()=>{$("#fs span").textContent=document.fullscreenElement?"Exit full page":"Full page";cur&&fit()});
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>cur&&fit(),120)});
+let ask=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("#install").hidden=false});
+$("#install").onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$("#install").hidden=true};
+addEventListener("appinstalled",()=>{$("#install").hidden=true});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js");
+dlg.addEventListener("close",()=>{if(ready)applyUpdate()});
+addEventListener("hashchange",route);theme();route();
+if(HOSTED){loadNews().then(loadVersion);setTimeout(()=>check(),1500);setInterval(()=>check(),18e5);addEventListener("online",()=>check());
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastCheck>3e5)check()})}
+document.fonts&&document.fonts.ready.then(()=>cur&&fit());
+</script>
+</body>
+</html>
