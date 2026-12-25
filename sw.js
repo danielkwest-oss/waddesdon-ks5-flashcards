@@ -1,7 +1,7 @@
 /* Waddesdon KS5 flashcards: opens from the copy saved on this device, so it is quick and works offline.
    index.html checks GitHub for a newer version and refreshes the saved copy.
    Change the number in CACHE if a file is added, removed or renamed. */
-const CACHE = 'wadd-ks5-1';
+const CACHE = 'wadd-ks5-2';
 const FILES = ['./', 'biology.js', 'chemistry.js', 'physics.js', 'applied.js', 'diagrams.js', 'structures.js', 'whatsnew.json', 'manifest.webmanifest',
   'icon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png',
   'Poppins-600.woff2', 'Poppins-700.woff2', 'OpenSans-400.woff2', 'OpenSans-700.woff2'];
