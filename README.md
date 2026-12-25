@@ -4,7 +4,7 @@ Lesson-starter flashcards for sixth form, six at a time, for a PC or projector.
 
 | Subject | File | Questions | Subtopics |
 |---|---|---|---|
-| AQA A-level Biology (7401/7402) | `biology.js` | 908 | 53 |
+| AQA A-level Biology (7401/7402) | `biology.js` | 901 | 53 |
 | AQA A-level Chemistry (7404/7405) | `chemistry.js` | 1,733 | 91 |
 | AQA A-level Physics (7407/7408) | `physics.js` | 1,905 | 106 |
 | OCR Applied Science (H151): F180, F181, F182, F185, F186 | `applied.js` | 979 | 97 |
