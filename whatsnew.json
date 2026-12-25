@@ -1,5 +1,13 @@
 [
  {
+  "id": 3,
+  "date": "25 December 2026",
+  "notes": [
+   "Physics checked against the AQA specification: 48 cards corrected or reworded, and 16 repeated or unhelpful cards removed",
+   "The screen no longer jumps when you reveal cards 4, 5 or 6"
+  ]
+ },
+ {
   "id": 2,
   "date": "25 December 2026",
   "notes": [

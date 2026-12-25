@@ -105,7 +105,8 @@ div.w{width:100%;margin:0 auto;padding:0 24px}
 .news ul{padding-left:20px;margin-bottom:14px}
 
 /* cards and question lists. The title bar runs the full width of the screen, with a gold line under it */
-main.wide{flex:1;display:flex;flex-direction:column;max-width:1548px;margin:0 auto;padding:0 24px 18px}
+/* overflow-y: a card's edge swings below the screen as it turns, which would flash up a scroll bar */
+main.wide{flex:1;display:flex;flex-direction:column;max-width:1548px;margin:0 auto;padding:0 24px 18px;overflow-y:clip}
 .bar{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:10px 0 13px;margin-bottom:16px;border-image:linear-gradient(var(--panel) calc(100% - 3px),var(--gold) 0) fill 0//0 100vw}
 .ttl{display:flex;gap:14px;align-items:center;flex:1 1 300px}
 .bar .av{border-radius:2px}
@@ -252,6 +253,8 @@ function route(){
 const scope=()=>cur.u?[cur.u]:cur.topics.flatMap(subsOf);
 const idOf=u=>HOME.get(u.q[0]).id;
 const isBinned=q=>{const h=HOME.get(q);return (S.bin[h.id]||[]).includes(q[0])};
+/* forget binned questions that have since been removed or reworded */
+const tidyBin=()=>{const o={};for(const t of BANKS)for(const u of t.st){const id=t.s[0]+u.c,x=(S.bin[id]||[]).filter(a=>u.q.some(q=>q[0]===a));if(x.length)o[id]=x}S.bin=o};tidyBin();
 const binCount=()=>scope().reduce((n,u)=>n+(S.bin[idOf(u)]||[]).length,0);
 function unbin(q){const h=HOME.get(q),left=(S.bin[h.id]||[]).filter(x=>x!==q[0]);if(left.length)S.bin[h.id]=left;else delete S.bin[h.id]}
 const place=t=>NAMES[t.s]+(t.unit?" · "+t.unit:"");
