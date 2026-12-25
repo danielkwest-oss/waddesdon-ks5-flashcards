@@ -1,5 +1,13 @@
 [
  {
+  "id": 2,
+  "date": "25 December 2026",
+  "notes": [
+   "New look to match the Waddesdon Science revision app",
+   "Biology is green, Chemistry yellow and Physics red in all three apps"
+  ]
+ },
+ {
   "id": 1,
   "date": "25 December 2026",
   "notes": [
